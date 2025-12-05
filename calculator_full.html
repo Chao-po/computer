@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可愛計算機</title>
+<style type="text/css">
+  /* 全體背景與置中 */
+  body {
+    background: #f8faff;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* 計算機外框 */
+  .calculator {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 320px;
+  }
+
+  /* 顯示框 */
+  .display {
+    width: 100%;
+    height: 60px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 15px;
+    background: #f0f8ff;
+    color: #333;
+    font-size: 2rem;
+    text-align: right;
+    box-sizing: border-box;
+  }
+
+  /* 按鈕格線 */
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  /* 按鈕基本樣式 */
+  .buttons button {
+    padding: 15px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    background: #ffeef0;
+    color: #333;
+  }
+
+  /* 不同功能按鈕顏色 */
+  .buttons button.operator {
+    background: #d7eaff;
+    color: #0a84ff;
+  }
+
+  .buttons button.equal {
+    background: #ffe082;
+    color: #b71c1c;
+  }
+
+  .buttons button.clear {
+    background: #ffccbc;
+    color: #d32f2f;
+  }
+
+  .buttons button:hover {
+    filter: brightness(1.05);
+  }
+</style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" class="display" readonly>
+    <div class="buttons">
+      <!-- 第一列 -->
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="append('(')">(</button>
+      <button class="operator" onclick="append(')')">)</button>
+      <button class="operator" onclick="append('/')">÷</button>
+
+      <!-- 第二列 -->
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="operator" onclick="append('*')">×</button>
+
+      <!-- 第三列 -->
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="operator" onclick="append('-')">−</button>
+
+      <!-- 第四列 -->
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="operator" onclick="append('+')">+</button>
+
+      <!-- 第五列 -->
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+      <button class="operator" onclick="backspace()">⌫</button>
+    </div>
+  </div>
+
+<script type="text/javascript">
+  // 在顯示欄追加文字
+  function append(value) {
+    const display = document.getElementById('display');
+    display.value += value;
+  }
+
+  // 清空顯示欄
+  function clearDisplay() {
+    document.getElementById('display').value = '';
+  }
+
+  // 刪除最後一個字符
+  function backspace() {
+    const display = document.getElementById('display');
+    display.value = display.value.slice(0, -1);
+  }
+
+  // 計算結果
+  function calculate() {
+    const display = document.getElementById('display');
+    try {
+      const result = eval(display.value);
+      display.value = result;
+    } catch (error) {
+      display.value = '錯誤';
+    }
+  }
+</script>
+</body>
+</html>
